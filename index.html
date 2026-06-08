@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио — Веб-разработчик</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafa;
+  --white:#ffffff;
+  --text:#111111;
+  --muted:#777;
+  --border:#e5e5e5;
+  --black:#0f0f0f;
+  --black2:#1a1a1a;
+  --accent:#111;
+  --accent-bg:#f2f2f2;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,250,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 48px;height:60px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--text);text-decoration:none;font-weight:300;letter-spacing:0.04em;}
+.nav-cta{background:var(--black);color:#fff;border:none;padding:9px 22px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;}
+.nav-cta:hover{background:#333;}
+
+.hero{padding:110px 48px 80px;max-width:800px;margin:0 auto;text-align:center;}
+.hero-tag{display:inline-block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);background:var(--accent-bg);padding:5px 16px;border-radius:100px;margin-bottom:28px;border:1px solid var(--border);}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5.5vw,68px);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:20px;}
+.hero-title em{font-style:italic;}
+.hero-sub{font-size:16px;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto;}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-black{background:var(--black);color:#fff;border:none;padding:13px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-block;}
+.btn-black:hover{background:#333;transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:13px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-block;}
+.btn-ghost:hover{border-color:#999;}
+
+.stats{display:flex;justify-content:center;margin-top:56px;padding-top:40px;border-top:1px solid var(--border);}
+.stat{text-align:center;padding:0 40px;border-right:1px solid var(--border);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--text);}
+.stat-l{font-size:12px;color:var(--muted);margin-top:3px;}
+
+section{padding:72px 48px;}
+.s-label{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.5vw,44px);font-weight:300;color:var(--text);margin-bottom:8px;}
+.s-sub{font-size:14px;color:var(--muted);font-weight:300;margin-bottom:40px;line-height:1.6;}
+
+/* WORKS */
+.works-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.work-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .25s;cursor:default;}
+.work-card:hover{box-shadow:0 8px 40px rgba(0,0,0,0.07);transform:translateY(-3px);}
+.work-card.wide{grid-column:1/-1;}
+.work-preview{height:180px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;}
+.work-preview.wide{height:140px;}
+.work-tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:500;padding:4px 12px;border-radius:100px;border:1px solid rgba(0,0,0,0.1);background:rgba(255,255,255,0.7);color:#333;}
+.work-info{padding:20px 24px;}
+.work-niche{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:5px;}
+.work-name{font-size:18px;font-weight:500;color:var(--text);margin-bottom:8px;}
+.work-desc{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:14px;}
+.work-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.tag{font-size:11px;padding:3px 10px;background:var(--bg);border:1px solid var(--border);border-radius:100px;color:var(--muted);}
+.work-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);}
+.work-price{font-size:13px;font-weight:500;color:var(--text);}
+.work-link{font-size:13px;font-weight:500;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:5px;transition:gap .2s;}
+.work-link:hover{gap:9px;}
+
+/* SERVICES */
+.services-section{background:var(--white);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.svc{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:border-color .2s;}
+.svc:hover{border-color:#999;}
+.svc-icon{font-size:26px;margin-bottom:14px;}
+.svc-name{font-size:15px;font-weight:500;margin-bottom:8px;color:var(--text);}
+.svc-desc{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:14px;}
+.svc-price{font-size:14px;font-weight:500;color:var(--text);}
+.svc-time{font-size:12px;color:var(--muted);margin-top:3px;}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.why-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:24px;display:flex;gap:16px;align-items:flex-start;}
+.why-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:#ddd;line-height:1;flex-shrink:0;}
+.why-title{font-size:15px;font-weight:500;margin-bottom:5px;}
+.why-desc{font-size:13px;color:var(--muted);font-weight:300;line-height:1.6;}
+
+/* CONTACT */
+.contact-section{background:var(--black);color:#fff;padding:80px 48px;}
+.contact-inner{max-width:640px;margin:0 auto;text-align:center;}
+.ct-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.5vw,56px);font-weight:300;line-height:1.12;margin-bottom:16px;}
+.ct-title em{font-style:italic;color:#aaa;}
+.ct-sub{font-size:15px;color:rgba(255,255,255,0.4);font-weight:300;margin-bottom:36px;line-height:1.75;}
+.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
+.cl-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.cl-wa{background:#25d366;color:#fff;}
+.cl-wa:hover{background:#1fb558;transform:translateY(-1px);}
+.cl-tg{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.15);}
+.cl-tg:hover{background:rgba(255,255,255,0.14);}
+.contact-note{font-size:13px;color:rgba(255,255,255,0.25);line-height:1.7;}
+
+footer{background:#080808;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#444;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.hero>*{animation:fadeUp .65s ease both;}
+.hero>*:nth-child(1){animation-delay:.08s;}
+.hero>*:nth-child(2){animation-delay:.16s;}
+.hero>*:nth-child(3){animation-delay:.24s;}
+.hero>*:nth-child(4){animation-delay:.32s;}
+.hero>*:nth-child(5){animation-delay:.4s;}
+
+@media(max-width:860px){
+  nav{padding:0 20px;}
+  .hero{padding:88px 20px 56px;}
+  section{padding:52px 20px;}
+  .contact-section{padding:60px 20px;}
+  .works-grid{grid-template-columns:1fr;}
+  .work-card.wide{grid-column:auto;}
+  .services-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .stats{flex-wrap:wrap;}
+  .stat{padding:14px 24px;border-right:none;border-bottom:1px solid var(--border);width:50%;}
+  .stat:last-child{border-bottom:none;}
+  footer{flex-direction:column;gap:6px;padding:18px 20px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">Веб-разработчик · КЗ</a>
+  <a href="#contact" class="nav-cta">Написать</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Веб-разработка · Казахстан · 2026</div>
+  <h1 class="hero-title">Делаю сайты,<br>которые <em>продают</em></h1>
+  <p class="hero-sub">Современные сайты для малого бизнеса в Казахстане. Быстро, чисто, по делу. Срок — 3–5 дней. Адаптив под телефон включён.</p>
+  <div class="hero-ctas">
+    <a href="#works" class="btn-black">Смотреть работы</a>
+    <a href="#contact" class="btn-ghost">Обсудить проект</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">проектов в портфолио</div></div>
+    <div class="stat"><div class="stat-n">3–5</div><div class="stat-l">дней на проект</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">адаптив под телефон</div></div>
+  </div>
+</div>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="s-label">Портфолио</div>
+  <h2 class="s-title">Мои работы</h2>
+  <p class="s-sub">Реальные сайты — открой любой и посмотри как работает</p>
+  <div class="works-grid">
+
+    <div class="work-card">
+      <div class="work-preview" style="background:linear-gradient(135deg,#0f0f0f,#1e1e1e);">
+        <span>✂️</span>
+        <span class="work-tag" style="background:rgba(201,168,76,0.15);color:#c9a84c;border-color:rgba(201,168,76,0.3);">Запись онлайн</span>
+      </div>
+      <div class="work-info">
+        <div class="work-niche">Барбершоп</div>
+        <div class="work-name">BLADE Barbershop</div>
+        <div class="work-desc">Тёмный дизайн. Календарь записи с выбором мастера, даты и времени. Анимации.</div>
+        <div class="work-tags"><span class="tag">Система записи</span><span class="tag">Тёмная тема</span><span class="tag">Анимации</span></div>
+        <div class="work-footer">
+          <span class="work-price">от 25 000 ₸</span>
+          <a href="barbershop.html" target="_blank" class="work-link">Открыть →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-preview" style="background:linear-gradient(135deg,#f5f0e8,#e0d5c5);">
+        <span>☕</span>
+        <span class="work-tag">Меню + доставка</span>
+      </div>
+      <div class="work-info">
+        <div class="work-niche">Кофейня</div>
+        <div class="work-name">BREW & CO</div>
+        <div class="work-desc">Тёплые тона. Меню по категориям, раздел доставки, форма заказа.</div>
+        <div class="work-tags"><span class="tag">Меню с табами</span><span class="tag">Доставка</span><span class="tag">Форма заказа</span></div>
+        <div class="work-footer">
+          <span class="work-price">от 25 000 ₸</span>
+          <a href="coffeeshop.html" target="_blank" class="work-link">Открыть →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-preview" style="background:linear-gradient(135deg,#1a3a5c,#2b5fa8);">
+        <span>🛍</span>
+        <span class="work-tag" style="background:rgba(255,255,255,0.1);color:#c5dbf2;border-color:rgba(255,255,255,0.2);">Корзина + каталог</span>
+      </div>
+      <div class="work-info">
+        <div class="work-niche">Интернет-магазин одежды</div>
+        <div class="work-name">VERA SHOP</div>
+        <div class="work-desc">Фильтры по категориям, рабочая корзина, заказ через WhatsApp с готовым списком.</div>
+        <div class="work-tags"><span class="tag">Каталог</span><span class="tag">Корзина</span><span class="tag">WhatsApp заказ</span></div>
+        <div class="work-footer">
+          <span class="work-price">от 35 000 ₸</span>
+          <a href="shopstyle.html" target="_blank" class="work-link">Открыть →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-preview" style="background:linear-gradient(135deg,#f5f0e8,#ece6db);">
+        <span>💅</span>
+        <span class="work-tag">Запись + галерея</span>
+      </div>
+      <div class="work-info">
+        <div class="work-niche">Nail-студия</div>
+        <div class="work-name">LUMÉ Nail Studio</div>
+        <div class="work-desc">Песочные тона. Услуги с ценами, мастера, галерея работ, онлайн-запись.</div>
+        <div class="work-tags"><span class="tag">Онлайн-запись</span><span class="tag">Галерея</span><span class="tag">Мастера</span></div>
+        <div class="work-footer">
+          <span class="work-price">от 25 000 ₸</span>
+          <a href="nailstudio.html" target="_blank" class="work-link">Открыть →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card wide">
+      <div class="work-preview wide" style="background:linear-gradient(135deg,#edf4fb,#c8ddf2);">
+        <span>🦷</span>
+        <span class="work-tag">Запись + врачи</span>
+      </div>
+      <div class="work-info">
+        <div class="work-niche">Стоматологическая клиника</div>
+        <div class="work-name">SmilePro</div>
+        <div class="work-desc">Светлый профессиональный дизайн. Услуги с ценами в тенге, врачи, отзывы, форма записи с выбором даты. Рассрочка Kaspi.</div>
+        <div class="work-tags"><span class="tag">Онлайн-запись</span><span class="tag">Врачи</span><span class="tag">Отзывы</span><span class="tag">Kaspi</span></div>
+        <div class="work-footer">
+          <span class="work-price">от 30 000 ₸</span>
+          <a href="smilepro.html" target="_blank" class="work-link">Открыть →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="s-label">Что делаю</div>
+  <h2 class="s-title">Услуги и цены</h2>
+  <p class="s-sub">Прозрачные цены — никаких скрытых платежей</p>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-icon">🌐</div>
+      <div class="svc-name">Лендинг</div>
+      <div class="svc-desc">Одностраничный сайт с вашей информацией, ценами, отзывами и формой записи. Под телефон.</div>
+      <div class="svc-price">от 20 000 ₸</div>
+      <div class="svc-time">срок 3–4 дня</div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">🏪</div>
+      <div class="svc-name">Интернет-магазин</div>
+      <div class="svc-desc">Каталог с фильтрами, корзина, заказ через WhatsApp. Для одежды, еды, товаров.</div>
+      <div class="svc-price">от 35 000 ₸</div>
+      <div class="svc-time">срок 5–7 дней</div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">🤖</div>
+      <div class="svc-name">Telegram-бот</div>
+      <div class="svc-desc">Бот для автозаписи клиентов, ответов на вопросы или приёма заказов в Telegram.</div>
+      <div class="svc-price">от 35 000 ₸</div>
+      <div class="svc-time">срок 4–6 дней</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section>
+  <div class="s-label">Почему я</div>
+  <h2 class="s-title">Чем отличаюсь</h2>
+  <p class="s-sub" style="margin-bottom:32px">Конкретные причины работать именно со мной</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div><div class="why-title">Быстро — 3–5 дней</div><div class="why-desc">Пока другие делают месяц — у вас уже работает сайт. Срочность это моё главное преимущество.</div></div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div><div class="why-title">Под ваш бизнес</div><div class="why-desc">Не шаблон из конструктора. Дизайн и структура делаются конкретно под вашу нишу.</div></div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div><div class="why-title">Адаптив 100%</div><div class="why-desc">Идеально на телефоне. В Казахстане 80% людей заходят с мобильного.</div></div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div><div class="why-title">Поддержка после сдачи</div><div class="why-desc">Нужно поменять цену или добавить акцию — поддерживаю сайт за небольшую плату.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <h2 class="ct-title">Обсудим<br><em>ваш проект?</em></h2>
+    <p class="ct-sub">Напишите мне — отвечу быстро. Расскажите о своём бизнесе и я покажу как это будет выглядеть ещё до оплаты. Бесплатно.</p>
+    <div class="contact-links">
+      <a href="https://wa.me/77053809304" target="_blank" class="cl-btn cl-wa">💬 WhatsApp</a>
+      <a href="https://t.me/yaikomtl" target="_blank" class="cl-btn cl-tg">✈️ Telegram</a>
+    </div>
+    <p class="contact-note">Работаю по всему Казахстану · Оплата Kaspi · Предоплата 50% · Остаток после сдачи</p>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 — Веб-разработчик · Казахстан</span>
+  <span>Сделано в Казахстане</span>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=this.getAttribute('href');
+    if(id.length>1){var el=document.querySelector(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}}
+  });
+});
+</script>
+</body>
+</html>
